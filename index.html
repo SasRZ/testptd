@@ -41,7 +41,7 @@ function setup(){
   const last=st.hist.slice(-5).reverse().map(h=>`<li>${h.date}: <b>${h.ok}/${h.total}</b> (${Math.round(100*h.ok/h.total)}%)</li>`).join('');
   app.innerHTML=`<div class="card"><h2>Temas</h2>
   ${Object.entries(mods).map(([m,n])=>`<label><input type="checkbox" class="mod" value="${esc(m)}" checked> ${esc(m)} <span class="sub" style="margin:0">(${n})</span></label>`).join('')}
-  <label><input type="checkbox" id="onlyfail" ${nf?'':'disabled'}> Solo las que he fallado antes (${nf})</label></div>
+  <label><input type="checkbox" id="onlyfail" ${nf?'':'disabled'} onchange="if(this.checked)$('#cnt').value=Math.min(QS.length,Math.max(1,${nf}))"> Solo las que he fallado antes (${nf})</label></div>
   <div class="card"><h2>Opciones</h2>
   <div class="row"><label>Nº de preguntas <input type="number" id="cnt" min="1" max="${QS.length}" value="30"></label><button onclick="$('#cnt').value=QS.length">Todas</button></div>
   <label><input type="checkbox" id="rand" checked> Orden aleatorio</label>
@@ -53,10 +53,12 @@ function setup(){
   <p><button onclick="if(confirm('¿Borrar historial y falladas?')){st={fail:{},hist:[]};save();setup()}">Borrar progreso</button></p></div>`:''}`;
 }
 function start(){
-  const mods=[...document.querySelectorAll('.mod:checked')].map(x=>x.value);
+  let mods=[...document.querySelectorAll('.mod:checked')].map(x=>x.value);
+  if(!mods.length)mods=[...document.querySelectorAll('.mod')].map(x=>x.value); // sin temas marcados = todos
+  const of=$('#onlyfail').checked;
   let pool=QS.filter(q=>mods.includes(q.modulo));
-  if($('#onlyfail').checked)pool=pool.filter(q=>st.fail[q.n]);
-  if(!pool.length){alert('No hay preguntas con esa selección.');return}
+  if(of)pool=pool.filter(q=>st.fail[q.n]);
+  if(!pool.length){alert(of?'No tienes preguntas falladas en los temas marcados. Marca más temas o ninguno para incluirlos todos.':'No hay preguntas con esa selección.');return}
   if($('#rand').checked)pool=shuffle(pool);
   pool=pool.slice(0,Math.max(1,Math.min(pool.length,+$('#cnt').value||30)));
   const sh=$('#shopt').checked;
