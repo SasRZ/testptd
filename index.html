@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Test ACC Sevilla PTD</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b5cad">
 <style>
 :root{--bg:#f4f6f9;--card:#fff;--ink:#1b2430;--mut:#667085;--pri:#0b5cad;--ok:#1a8f4c;--okb:#e3f5eb;--ko:#c0392b;--kob:#fbe7e4;--bd:#d6dce5}
 @media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b222b;--ink:#e8edf3;--mut:#9aa6b5;--pri:#5aa7ee;--ok:#4cc380;--okb:#17342a;--ko:#ef6a5b;--kob:#3a1f1c;--bd:#2f3946}}
@@ -109,4 +110,5 @@ document.addEventListener('keydown',e=>{
   else if(k==='arrowright'&&T.i<T.items.length-1)go(1);else if(k==='arrowleft')go(-1);
 });
 setup();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');</script>
+</body></html>
